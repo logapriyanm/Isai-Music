@@ -28,10 +28,12 @@ build/
 .idea
 .gradle
 local.properties
+keystore.properties
 *.iml
 *.hprof
 .cxx/
 *.keystore
+*.jks
 !debug.keystore
 .kotlin/
 
@@ -73,3 +75,22 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Confidential data & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision
+google-services.json
+GoogleService-Info.plist
+*credentials*.json
+service-account*.json
+secrets/
+
+# Build artifacts
+*.apk
+*.aab

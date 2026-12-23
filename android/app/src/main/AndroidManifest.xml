@@ -1,6 +1,25 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission
+        android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
       android:name=".MainApplication"
@@ -22,6 +41,45 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="logimusic" android:host="voice" />
+        </intent-filter>
       </activity>
+
+      <service
+        android:name=".voice.WakeWordService"
+        android:enabled="true"
+        android:exported="false"
+        android:foregroundServiceType="microphone" />
+
+      <receiver
+        android:name=".voice.ExternalVoiceCommandReceiver"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="com.logi.music.ACTION_VOICE_COMMAND" />
+        </intent-filter>
+      </receiver>
+
+      <receiver
+        android:name=".media.SleepTimerReceiver"
+        android:exported="false" />
+
+      <receiver
+        android:name=".widget.IsaiWidgetProvider"
+        android:exported="true"
+        android:label="Isai Music Player">
+        <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            <action android:name="com.logi.music.widget.ACTION_PLAY_PAUSE" />
+            <action android:name="com.logi.music.widget.ACTION_NEXT" />
+            <action android:name="com.logi.music.widget.ACTION_PREVIOUS" />
+        </intent-filter>
+        <meta-data
+            android:name="android.appwidget.provider"
+            android:resource="@xml/isai_widget_info" />
+      </receiver>
     </application>
 </manifest>
